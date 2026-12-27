@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  /* Configurable EKnowFX Light Institutional Design Tokens */
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8faff;
+  --bg-surface-subtle: #f4f7fc;
+
+  /* Official E-KNOW FX Brand Blue (#3A4392) */
+  --brand-indigo: #3a4392;
+  --brand-indigo-dark: #2a3275;
+  --brand-indigo-bright: #4e59be;
+  --brand-indigo-tint: #eef1fb;
+  --brand-gold: #b5852a;
+  --brand-gold-tint: #fdf7eb;
+
+  /* High-Contrast Typography on Light Surfaces */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Crisp Architectural Hairline Borders */
+  --border-subtle: #e2e8f0;
+  --border-strong: rgba(58, 67, 146, 0.28);
+
+  /* Financial Semantic Indicators */
+  --signal-bull: #059669;
+  --signal-bear: #dc2626;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural coordinate grids for both white and black sections */
+.bg-institutional-grid {
+  background-image:
+    linear-gradient(to right, rgba(58, 67, 146, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(58, 67, 146, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 210, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 210, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Soft airy ambient washes */
+.hero-ambient {
+  background:
+    radial-gradient(60% 55% at 78% 22%, rgba(58, 67, 146, 0.09) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(45% 40% at 12% 18%, rgba(78, 89, 190, 0.06) 0%, rgba(255, 255, 255, 0) 65%);
+}
+
+.hero-ambient-dark {
+  background:
+    radial-gradient(62% 55% at 74% 25%, rgba(58, 67, 146, 0.28) 0%, rgba(7, 9, 15, 0) 70%),
+    radial-gradient(45% 40% at 15% 15%, rgba(94, 106, 232, 0.1) 0%, rgba(7, 9, 15, 0) 65%);
+}
+
+/* Light institutional card primitives */
+.ek-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.ek-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 28px rgba(58, 67, 146, 0.08);
+}
+
+.ek-card-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.ek-input {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.68rem 0.9rem;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ek-input::placeholder {
+  color: #94a3b8;
+}
+
+.ek-input:focus {
+  outline: none;
+  border-color: var(--brand-indigo);
+  box-shadow: 0 0 0 3px rgba(58, 67, 146, 0.14);
+}
+
+/* Accessible focus outlines */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-indigo);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
